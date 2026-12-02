@@ -8,7 +8,8 @@ https://app.notion.com/p/42aa872bb7518169b610eba4635b7ea8?pvs=204
 实验记录参考 experiment-record.md。
 根 .env.example 只是模板，不自动加载；依赖锁文件应在首次实际解析后生成并提交。
 
-## 后续启用
-- 后端：进入 apps/api 后使用 `uv sync --group dev`；添加实际代码和测试后使用 `uv run pytest`。当前无测试，不能报告测试通过。
-- 前端：apps/web/package.json 仅声明私有包；尚未选择或安装 React/Next.js，也未添加 src 代码、TypeScript 配置与启动/测试脚本。首次实现时再添加依赖、pnpm 版本和锁文件。
+## 当前状态（2026-12-02）
+- 后端：已添加 FastAPI `/health`、pytest 测试与 `uv.lock`，安装使用 `uv sync --locked --group dev`。
+- 前端：已添加 Vite + 原生 TypeScript 页面、Vitest、严格类型检查与 pnpm 锁文件；安装使用 `pnpm install --frozen-lockfile`。暂未引入 React/Next.js。
+- 具体运行与验证命令见根 README 和各模块 README；上文记录的是最初目录初始化时的状态。
 - packages、evaluation、deploy 与 workflows 均为目录占位，尚无运行或部署流程。

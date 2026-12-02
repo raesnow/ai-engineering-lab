@@ -26,7 +26,44 @@
 - docs：架构、Spec、ADR。
 
 ## 快速开始
-先初始化 apps/api、apps/web 和 experiments，其他目录随需求增加。各模块可运行后再补充依赖安装、启动与测试命令。使用 .env.example 声明所需配置，实际密钥只保存在本地。新建 ai-engineering-lab 仓库，按上述目录逐步初始化。若本地仍有旧实验代码，先检查 Git 状态及备份，再按需复用。
+环境：Python 3.11+、uv、Node.js 22.12+、pnpm 11（当前配置版本 11.24.0）。
+当前实现为 FastAPI 健康检查和 Vite + 原生 TypeScript 静态页面，两者可独立运行，无需密钥或外部服务。建议技术栈中的 React、Next.js 暂未引入。
+
+在仓库根目录打开终端，启动后端：
+
+```sh
+cd apps/api
+uv sync --locked --group dev
+uv run --locked uvicorn lab_api.main:app --app-dir src --host 127.0.0.1 --port 8000
+```
+
+访问 `http://127.0.0.1:8000/health`，预期返回 `{"status":"ok"}`；接口文档位于 `http://127.0.0.1:8000/docs`。
+
+另开终端，从仓库根目录启动前端：
+
+```sh
+cd apps/web
+pnpm install --frozen-lockfile
+pnpm dev
+```
+
+访问 `http://127.0.0.1:3000`，显示项目名称和 TypeScript 问候语。
+
+验证命令（分别从仓库根目录执行）：
+
+```sh
+cd apps/api
+uv run --locked pytest
+```
+
+```sh
+cd apps/web
+pnpm test
+pnpm typecheck
+pnpm build
+```
+
+配置和依赖用途见 [后端说明](apps/api/README.md)、[前端说明](apps/web/README.md)。依赖锁文件纳入版本管理，本地环境和构建产物忽略。停止服务使用 Ctrl+C；当前程序不自动读取根目录 `.env`，无需填写 `.env.example`。
 
 ## 工程原则
 复用成熟组件，避免过早微服务化；验证 AI 生成的代码；将权限、取消、评测、安全和可观测性纳入设计。所有实验只使用公开或模拟数据。
