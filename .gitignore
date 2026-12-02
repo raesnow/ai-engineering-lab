@@ -1,0 +1,68 @@
+# 本机与编辑器
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+# 密钥与本地环境（所有层级）
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.key
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+*.egg-info/
+.ipynb_checkpoints/
+# JavaScript / TypeScript
+node_modules/
+.pnpm-store/
+.next/
+.turbo/
+*.tsbuildinfo
+coverage/
+playwright-report/
+test-results/
+# 构建与运行生成物；保留依赖锁文件
+build/
+dist/
+target/
+.gradle/
+bin/
+*.class
+*.o
+*.obj
+*.a
+*.so
+*.dylib
+*.exe
+*.out
+*.test
+*.log
+logs/
+tmp/
+.cache/
+# 本地模型、向量库与评测生成物
+models/
+checkpoints/
+.chroma/
+.huggingface/
+*.safetensors
+*.gguf
+*.pt
+*.pth
+evaluation/results/
+evaluation/artifacts/
+data/private/
+data/raw/

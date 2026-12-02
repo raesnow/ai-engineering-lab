@@ -1,0 +1,7 @@
+{
+  "name": "@ai-engineering-lab/web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "TypeScript web scaffold; framework and scripts to be added with the first implementation."
+}
