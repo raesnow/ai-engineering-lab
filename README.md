@@ -65,5 +65,9 @@ pnpm build
 
 配置和依赖用途见 [后端说明](apps/api/README.md)、[前端说明](apps/web/README.md)。依赖锁文件纳入版本管理，本地环境和构建产物忽略。停止服务使用 Ctrl+C；当前程序不自动读取根目录 `.env`，无需填写 `.env.example`。
 
+## 实验入口
+
+- [01 · LLM API](experiments/01-llm-api/README.md)：基础调用、多轮对话、Chat Template、SSE 流式输出、工具调用；默认离线 mock。
+
 ## 工程原则
 复用成熟组件，避免过早微服务化；验证 AI 生成的代码；将权限、取消、评测、安全和可观测性纳入设计。所有实验只使用公开或模拟数据。
