@@ -3,10 +3,37 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>AI Engineering Lab</title>
+    <link rel="icon" href="data:," />
+    <title>流式聊天 · AI Engineering Lab</title>
   </head>
   <body>
-    <main id="app"></main>
+    <header>
+      <strong><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 13v6m6-12v18M16 3v26m6-20v14m6-10v6"/></svg>AI Engineering Lab</strong>
+      <select id="mode" aria-label="模型模式" autocomplete="off">
+        <option value="mock">本地 Mock</option>
+        <option value="online">真实模型</option>
+      </select>
+    </header>
+    <main>
+      <section id="welcome">
+        <svg viewBox="0 0 120 60" aria-hidden="true"><path d="M6 28v4m9-12v20m9-28v36m9-25v14m9-22v30m9-40v50m9-36v22m9-29v36m9-44v52m9-37v18m9-23v28m9-22v16m9-10v4"/></svg>
+        <h1>流式聊天</h1>
+        <p>输入消息，或选择一个示例观察回复如何逐步生成。</p>
+        <div id="examples">
+          <button data-message="什么是流式输出？"><b>文本增量</b>什么是流式输出？</button>
+          <button id="addition" data-message="23 + 19"><b>工具调用</b>计算 23 + 19</button>
+          <button id="failure" data-message="/error"><b>异常处理</b>模拟生成中断</button>
+        </div>
+      </section>
+      <section id="history" aria-label="对话记录"></section>
+    </main>
+    <footer>
+      <form>
+        <textarea aria-label="消息" placeholder="输入消息…" maxlength="1000" rows="2"></textarea>
+        <div><small>Enter 发送 · Shift + Enter 换行</small><button id="send" disabled>发送 ↑</button></div>
+      </form>
+      <small id="notice" aria-live="polite">本地模拟回复 · 仅发送当前消息</small>
+    </footer>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

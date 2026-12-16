@@ -27,7 +27,7 @@
 
 ## 快速开始
 环境：Python 3.11+、uv、Node.js 22.12+、pnpm 11（当前配置版本 11.24.0）。
-当前实现为 FastAPI 健康检查和 Vite + 原生 TypeScript 静态页面，两者可独立运行，无需密钥或外部服务。建议技术栈中的 React、Next.js 暂未引入。
+当前实现为 FastAPI + Vite + 原生 TypeScript 流式聊天，联调时同时启动两个服务，默认 Mock 无需密钥或外部服务。建议技术栈中的 React、Next.js 暂未引入。
 
 在仓库根目录打开终端，启动后端：
 
@@ -47,7 +47,7 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-访问 `http://127.0.0.1:3000`，显示项目名称和 TypeScript 问候语。
+访问 `http://127.0.0.1:3000`，点击示例观察增量回复。输入 `23 + 19` 查看工具调用，输入 `/error` 模拟异常，生成时点击「停止」取消。右上角可从本地 Mock 切换到真实模型。真实模式读取后端 `apps/api/.env`，仅发送当前轮消息，可能产生费用。详见[验收步骤](docs/specs/streaming-chat.md)。
 
 验证命令（分别从仓库根目录执行）：
 
@@ -63,7 +63,7 @@ pnpm typecheck
 pnpm build
 ```
 
-配置和依赖用途见 [后端说明](apps/api/README.md)、[前端说明](apps/web/README.md)。依赖锁文件纳入版本管理，本地环境和构建产物忽略。停止服务使用 Ctrl+C；当前程序不自动读取根目录 `.env`，无需填写 `.env.example`。
+配置和依赖用途见 [后端说明](apps/api/README.md)、[前端说明](apps/web/README.md)。依赖锁文件纳入版本管理，本地环境和构建产物忽略。停止服务使用 Ctrl+C；聊天服务不读取根目录 `.env`。
 
 ## 实验入口
 
